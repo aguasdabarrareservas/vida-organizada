@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Figtree:wght@400;500;600;700&family=Marcellus&family=Roboto+Condensed:wght@300;400&display=swap" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Figtree:wght@400;500;600;700&family=Marcellus&family=Dancing+Script:wght@600&family=Roboto+Condensed:wght@300;400;700&display=swap" crossorigin>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <style>
 :root{color-scheme:light;
@@ -269,6 +269,9 @@ a.menu{color:inherit;text-decoration:none}
 .lb{display:flex;align-items:center;gap:4px;min-height:56px;border-top:1px solid var(--linha)}.lb:first-child{border-top:0}.lb b{flex:1;font-weight:500;padding-left:8px}.lb button{width:44px;height:44px;display:grid;place-items:center;color:var(--suave)}.lb button svg{width:20px;height:20px}
 .ob{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ob button{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:18px;background:var(--papel);text-align:left;line-height:1.2}.ob svg{flex:none}.ob small{display:block;font-size:13px;margin-top:2px}
 .lb.or b{padding-left:0}.lb button:disabled{opacity:.25}
+/* 2.4 quadro em colagem */
+.mural{position:relative;width:100%;border-radius:22px;overflow:hidden;background:var(--lavanda);box-shadow:0 1px 2px #0001,0 8px 22px #00000014}.mural canvas{display:block;width:100%;height:100%}.mural p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--suave)}.mural button{position:absolute;border-radius:10px}
+.mbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mbt .bt{padding-left:10px;padding-right:10px;min-width:0}@media(max-width:350px){.mbt{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -409,7 +412,7 @@ const RECORTE={lavanda:'20 12 112 112',girassol:'24 63 118 118',tulipas:'8 72 13
 const selo=(id,r)=>`<svg viewBox="${RECORTE[id]}" aria-hidden="true">${RACAS[id]?bicho(id,r,3,5):id=='lavanda'?lavanda(9,9).replace(/^<svg[^>]*>|<\/svg>$/g,''):SIMB[id].f(SIMB[id].m,SIMB[id].m)}</svg>`;
 /* ===== js/datas.js ===== */
 /* Onde o app está rodando */
-const VERSAO='2.3';
+const VERSAO='2.4';
 const NO_CLAUDE=!document.documentElement.hasAttribute('data-app');
 const INSTALADO=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -754,7 +757,7 @@ T.revisao=()=>{const h=hoje(),ini=mais(h,-dt(h).getDay()),ds=Array.from({length:
  <section>${cab('Ficou para depois')}${at.length?`<div class="cartao">${at.slice(0,5).map(x=>linhaT(x)).join('')}</div>${at.length>5?`<button class="lnk" data-a="filtro" data-v="Atrasadas">Ver todas as ${at.length}</button>`:''}`:'<p class="m">Nada ficou para trás.</p>'}</section>
  <section>${cab('Próximos 7 dias','agenda','Ver agenda')}${px.length?`<div class="cartao">${px.slice(0,6).map(({e,k})=>`<button class="ev" data-a="verE" data-i="${e.id}" data-k="${k}"><time>${rel(k)=='Amanhã'?'Amã':DS[dt(k).getDay()]}</time><i style="background:${cat(e.c).cor}"></i><span><b>${esc(e.t)}</b><small>${curta(k)}, ${e.i}</small></span></button>`).join('')}</div>${px.length>6?`<p class="m" style="margin-top:10px">E mais ${px.length-6} na agenda.</p>`:''}`:'<p class="m">Nenhum compromisso marcado.</p>'}</section>`};
 /* Cards do Início: [nome, detalhe] e a ordem escolhida pela pessoa */
-const NOMC={sonho:['Meus sonhos','As fotos do seu quadro'],surp:['Carinho do dia','Uma surpresa por dia'],hum:['Como foi seu dia','Colore o Ano em cores'],prio:['Prioridades de hoje',''],pend:['Pendências de outros dias',''],ev:['Próximos compromissos',''],hab:['Hábitos de hoje',''],datas:['Vem aí','Datas e viagens dos próximos 30 dias'],metas:['Metas do mês',''],fe:['Meu momento','Aparece depois de abrir Espiritualidade'],sono:['Sono','Aparece depois de definir sua meta'],ciclo:['Meu Ciclo','Mostra dia, fase e previsão'],comp:['Lista de compras','Aparece quando há itens para pegar'],horo:['Horóscopo','']};
+const NOMC={sonho:['Meus sonhos','O seu quadro em colagem'],surp:['Carinho do dia','Uma surpresa por dia'],hum:['Como foi seu dia','Colore o Ano em cores'],prio:['Prioridades de hoje',''],pend:['Pendências de outros dias',''],ev:['Próximos compromissos',''],hab:['Hábitos de hoje',''],datas:['Vem aí','Datas e viagens dos próximos 30 dias'],metas:['Metas do mês',''],fe:['Meu momento','Aparece depois de abrir Espiritualidade'],sono:['Sono','Aparece depois de definir sua meta'],ciclo:['Meu Ciclo','Mostra dia, fase e previsão'],comp:['Lista de compras','Aparece quando há itens para pegar'],horo:['Horóscopo','']};
 const limpaO=l=>{const t=Object.keys(NOMC),v=[...new Set(Array.isArray(l)?l:[])].filter(k=>t.includes(k));t.forEach((k,i)=>{if(!v.includes(k)){const a=t.slice(0,i).reverse().find(x=>v.includes(x));v.splice(a?v.indexOf(a)+1:0,0,k)}});return v};
 const ordem=()=>limpaO(E.aj.ordem),visC=()=>{const c=cards();return ordem().filter(k=>k=='ciclo'?E.aj.ciclo?.card:c[k])};
 T.cards=()=>{const c=cards(),o=E.ordC,l=o?visC():ordem().filter(k=>k!='ciclo'||E.aj.ciclo),bt=(a,k,i,n,off)=>`<button data-a="ordC" data-k="${a}" data-v="${k}" aria-label="${n}" ${off?'disabled':''}>${ic(i)}</button>`;
@@ -842,7 +845,7 @@ const tx=s=>s&&`<span class="pre">${esc(s)}</span>`,cc=i=>{const c=cat(i);return
 /* ===== js/backup.js ===== */
 /* Backup: um arquivo .json, dividido por módulo. Todo arquivo é conferido antes de tocar nos dados. */
 const FORMATO=1;
-const monta=(semC)=>({app:'vida-organizada',formato:FORMATO,criadoEm:new Date().toISOString(),modulos:Object.fromEntries(TABELAS.filter(s=>!semC||!s.startsWith('ciclo')).map(s=>[s,E[s]])),ajustes:{nome:E.aj.nome||'',signo:E.aj.signo||'',lemb:lemb(),cards:cards(),sono:E.aj.sono||null,visual:{pal:E.aj.pal||'',simb:E.aj.simb||'',raca:E.aj.raca||null,letra:E.aj.letra||'',barra:atalhos(),ordem:E.aj.ordem||null,semFer:!!E.aj.semFer},esp:E.aj.esp||null,...(semC||!E.aj.ciclo?{}:{ciclo:E.aj.ciclo})}});
+const monta=(semC)=>({app:'vida-organizada',formato:FORMATO,criadoEm:new Date().toISOString(),modulos:Object.fromEntries(TABELAS.filter(s=>!semC||!s.startsWith('ciclo')).map(s=>[s,E[s]])),ajustes:{nome:E.aj.nome||'',signo:E.aj.signo||'',lemb:lemb(),cards:cards(),sono:E.aj.sono||null,visual:{pal:E.aj.pal||'',simb:E.aj.simb||'',raca:E.aj.raca||null,letra:E.aj.letra||'',barra:atalhos(),ordem:E.aj.ordem||null,semFer:!!E.aj.semFer,mural:confM()},esp:E.aj.esp||null,...(semC||!E.aj.ciclo?{}:{ciclo:E.aj.ciclo})}});
 /* Senha: a chave é derivada dela (PBKDF2) e o conteúdo é cifrado no aparelho (AES-GCM). A senha não é guardada. */
 const b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)},de64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt());
 const chaveS=async(senha,sal,it,uso)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sal,iterations:it},await crypto.subtle.importKey('raw',new TextEncoder().encode(senha.normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,[uso]);
@@ -922,7 +925,7 @@ function restaura(b,juntar){const ops=[];
  if(!juntar||!E.aj.nome)ops.push({s:'ajustes',o:{id:'nome',v:b.nome}});if(!juntar||!E.aj.signo)ops.push({s:'ajustes',o:{id:'signo',v:b.signo}});
  if(!juntar&&b.extra)for(const k of['lemb','cards'])ops.push({s:'ajustes',o:{id:k,v:b.extra[k]}});
  if(b.fotos){if(!juntar)ops.push({s:'fotos',limpa:true});for(const o of b.fotos)ops.push({s:'fotos',o})}
- if(b.visual&&!juntar)ops.push({s:'ajustes',o:{id:'pal',v:PALS[b.visual.pal]?b.visual.pal:''}},{s:'ajustes',o:{id:'simb',v:SIMB[b.visual.simb]?b.visual.simb:''}},{s:'ajustes',o:{id:'semFer',v:!!b.visual.semFer}},{s:'ajustes',o:{id:'ordem',v:b.visual.ordem?limpaO(b.visual.ordem):null}},{s:'ajustes',o:{id:'barra',v:b.visual.barra?limpaB(b.visual.barra):null}},{s:'ajustes',o:{id:'letra',v:b.visual.letra=='classica'?'classica':''}},{s:'ajustes',o:{id:'raca',v:Object.fromEntries(Object.keys(RACAS).filter(k=>RACAS[k][b.visual.raca?.[k]]).map(k=>[k,b.visual.raca[k]]))}});
+ if(b.visual&&!juntar)ops.push({s:'ajustes',o:{id:'pal',v:PALS[b.visual.pal]?b.visual.pal:''}},{s:'ajustes',o:{id:'simb',v:SIMB[b.visual.simb]?b.visual.simb:''}},{s:'ajustes',o:{id:'semFer',v:!!b.visual.semFer}},{s:'ajustes',o:{id:'mural',v:limpaMu(b.visual.mural)}},{s:'ajustes',o:{id:'ordem',v:b.visual.ordem?limpaO(b.visual.ordem):null}},{s:'ajustes',o:{id:'barra',v:b.visual.barra?limpaB(b.visual.barra):null}},{s:'ajustes',o:{id:'letra',v:b.visual.letra=='classica'?'classica':''}},{s:'ajustes',o:{id:'raca',v:Object.fromEntries(Object.keys(RACAS).filter(k=>RACAS[k][b.visual.raca?.[k]]).map(k=>[k,b.visual.raca[k]]))}});
  if(b.esp&&(!juntar||!E.aj.esp))ops.push({s:'ajustes',o:{id:'esp',v:b.esp}});
  if(b.sono&&(!juntar||!E.aj.sono))ops.push({s:'ajustes',o:{id:'sono',v:b.sono}});
  if(b.ciclo&&(!juntar||!E.aj.ciclo))ops.push({s:'ajustes',o:{id:'ciclo',v:b.ciclo}});
@@ -965,7 +968,7 @@ function pinta(){
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue(['inicio','boas'].includes(E.tela)?'--h1':'--lavanda').trim());
  $('#nav').hidden=$('#mais').hidden=E.tela=='boas'||!E.aj.iniciado;if(E.tela=='compras')$('#mais').hidden=true;if(['sono','ciclo','roda','busca','visual','mes','cores','config','backup','lembretes','cards','barra','horoscopo','viagem','projeto','icone'].includes(E.tela))$('#mais').hidden=true;
  $('#nav').innerHTML=(nv=>nv.map(([a,b,c])=>`<button data-a="ir" data-v="${a}" ${a==(PAI[E.tela]||E.tela)||(a=='mais'&&!nv.some(n=>n[0]==(PAI[E.tela]||E.tela)))?'aria-current="page"':''}>${ic(c)}<span>${b}</span></button>`).join(''))(NAV());$('#nav').style.gridTemplateColumns=`repeat(${atalhos().length+2},minmax(0,1fr))`;
- pintaFotos($('#app'));if(sel)$('#app '+sel)?.focus({preventScroll:true})}
+ pintaFotos($('#app'));pintaMural();if(sel)$('#app '+sel)?.focus({preventScroll:true})}
 const ir=v=>{if(v=='visual'&&!E.aj.iniciado)v='boas';E.tela=v;pinta();$('#app').classList.remove('entra');void $('#app').offsetWidth;$('#app').classList.add('entra');clearTimeout(ir.t);ir.t=setTimeout(()=>$('#app').classList.remove('entra'),700);scrollTo(0,0);$('#app h1')?.focus({preventScroll:true})};
 let tm;const diz=s=>{const a=$('#aviso');a.textContent=s;a.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>a.classList.remove('on'),Math.max(3000,s.length*70))};
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem('vo-'+k);localStorage.setItem('vo-'+k,v)}catch{return null}};
@@ -1330,19 +1333,19 @@ edA(d){const a=ach(E.areas,d.i);abreF(novoN('area',{id:a.id,t:a.n,semExc:true}))
 document.addEventListener('input',e=>{if(e.target.type=='range')e.target.nextElementSibling.textContent=e.target.value});
 
 /* Quadro dos sonhos */
-T.sonhos=()=>{const v=E.sv=='1',l=E.sonhos.filter(s=>!!s.ok==v).sort((a,b)=>(b.cri||'').localeCompare(a.cri||'')||b.alt-a.alt);
- return`<header class="topo">${volta()}<h1 tabindex="-1">Quadro dos sonhos</h1><p>Olhe para ele sempre que precisar lembrar do porquê.</p><div class="seg"><button data-a="sVer" data-v="" aria-pressed="${!v}">Sonhando</button><button data-a="sVer" data-v="1" aria-pressed="${v}">Realizados</button></div></header><section>${l.length?`<div class="sonhos">${l.map(s=>`<button data-a="sonho" data-i="${s.id}">${s.foto?img(s.foto,s.t)+`<span><b>${esc(s.t)}</b>${s.ano?`<small>${s.ano}</small>`:''}</span>`:`<span class="sf" style="background:color-mix(in srgb,${area(s.area).cor} 55%,#fff)">${esc(s.t)}</span>`}</button>`).join('')}</div>`:vazio(v?'Os realizados ficam aqui':'Comece com uma foto',v?'Marque um sonho como realizado e guarde a lembrança.':'Um lugar, uma conquista, um jeito de viver.')}${v?'':`<button class="bt cheio" data-a="novoS">${ic('foto')}Adicionar sonho</button>`}</section>`};
+T.sonhos=()=>{const v=E.sv=='1',qd=!E.sv&&sonhando().length>0,l=E.sonhos.filter(s=>!!s.ok==v).sort((a,b)=>(b.cri||'').localeCompare(a.cri||'')||b.alt-a.alt);
+ return`<header class="topo">${volta()}<h1 tabindex="-1">Quadro dos sonhos</h1><p>Olhe para ele sempre que precisar lembrar do porquê.</p><div class="seg"><button data-a="sVer" data-v="" aria-pressed="${!E.sv}">Quadro</button><button data-a="sVer" data-v="l" aria-pressed="${E.sv=='l'}">Lista</button><button data-a="sVer" data-v="1" aria-pressed="${v}">Realizados</button></div></header><section>${qd?htmlMural(false)+`<div class="mbt"><button class="bt cl" data-a="muda1M">${ic('repete')}Mudar montagem</button><button class="bt cl" data-a="salvaM">${ic('foto')}Salvar imagem</button></div><button class="lnk" data-a="edM">Personalizar título e frase</button>${l.length>30?'<p class="m">O quadro mostra os 30 sonhos mais novos. Os outros estão em Lista.</p>':''}`:l.length?`<div class="sonhos">${l.map(s=>`<button data-a="sonho" data-i="${s.id}">${s.foto?img(s.foto,s.t)+`<span><b>${esc(s.t)}</b>${s.ano?`<small>${s.ano}</small>`:''}</span>`:`<span class="sf" style="background:color-mix(in srgb,${area(s.area).cor} 55%,#fff)">${esc(s.t)}</span>`}</button>`).join('')}</div>`:vazio(v?'Os realizados ficam aqui':'Comece com uma foto',v?'Marque um sonho como realizado e guarde a lembrança.':'Um lugar, uma conquista, um jeito de viver.')}${v?'':`<button class="bt cheio" data-a="novoS">${ic('foto')}Adicionar sonho</button>`}</section>`};
 /* Carrossel do Início: começa cada dia por um sonho diferente */
-const carSonhos=()=>{const l=E.sonhos.filter(s=>!s.ok).sort((a,b)=>!a.foto-!b.foto||(a.cri||'').localeCompare(b.cri||'')),n=l.length?nDia()%l.length:0,o=[...l.slice(n),...l.slice(0,n)].slice(0,12);
+const carSonhos=()=>{if(confM().ini=='quadro'&&sonhando().length)return`<section>${cab('Meus sonhos','sonhos','Ver quadro')}${htmlMural(true)}</section>`;const l=E.sonhos.filter(s=>!s.ok).sort((a,b)=>!a.foto-!b.foto||(a.cri||'').localeCompare(b.cri||'')),n=l.length?nDia()%l.length:0,o=[...l.slice(n),...l.slice(0,n)].slice(0,12);
  return`<section>${cab('Meus sonhos','sonhos',l.length?'Ver quadro':'Abrir')}${o.length?`<div class="car ${o.length==1?'um':''}">${o.map(s=>`<button data-a="sonho" data-i="${s.id}" style="--c:${area(s.area).cor}">${s.foto?img(s.foto,s.t):''}<span><b>${esc(s.t)}</b>${s.ano?`<small>${s.ano}</small>`:''}</span></button>`).join('')}</div>`:`<button class="dd" style="--c:var(--lilas)" data-a="novoS">${ic('foto')}<span><b>Coloque aqui o seu primeiro sonho</b><small>Uma foto para ver todos os dias</small></span></button>`}</section>`};
 FORM.sonho=()=>campo('ft','t','Qual é o sonho?','text','maxlength="80"')+campoFoto('Foto do sonho')+campo('fan','ano','Para que ano? (opcional)','number','inputmode="numeric" min="2020" max="2100"')+areaF()+`<label for="fx">Como vai ser quando acontecer?</label><textarea id="fx" data-c="desc" maxlength="1500" style="min-height:80px">${esc(N.desc)}</textarea>`;
 NOMES.sonho='sonho';
 SALVA.sonho=async(er,t)=>{if(!t)return er('Dê um nome ao sonho.');if(N.ano&&!(+N.ano>=2020&&+N.ano<=2100))return er('Confira o ano.');const a=N.id&&ach(E.sonhos,N.id),f=opsFotos([a?.foto]);return await grava([{s:'sonhos',o:{ok:'',cri:hoje(),...a,id:a?a.id:uid(),t,foto:f.ids[0]||'',ano:N.ano?String(+N.ano):'',area:N.area||'',desc:N.desc.trim(),ex:undefined}},...f.ops])&&'Sonho guardado'};
 exGen('sonho','sonhos','A foto também será apagada do app.','',id=>{const f=ach(E.sonhos,id)?.foto;return f?[{s:'fotos',del:f}]:[]});
 Object.assign(A,{sVer(d){E.sv=d.v;pinta()},novoS(){abreF(novoN('sonho',{tit:'Novo sonho',fotos:[],ano:'',area:''}))},
-sonho(d){const s=ach(E.sonhos,d.i);fl.scrollTop=0;abre(topoF(esc(s.t))+(s.foto?img(s.foto,s.t,'grande'):'')+`${s.ano||s.area?`<p class="m">${[s.ano,s.area&&esc(area(s.area).n)].filter(Boolean).join(' · ')}</p>`:''}${s.desc?`<p class="pre" style="margin-top:8px">${esc(s.desc)}</p>`:''}${s.ok?`<p class="m" style="margin-top:8px">Realizado em ${curta(s.ok)} de ${s.ok.slice(0,4)}</p>`:`<button class="bt cheio" data-a="sMeta" data-i="${s.id}">Transformar em meta</button>`}<button class="bt cl cheio" data-a="sOk" data-i="${s.id}">${s.ok?'Voltar para Sonhando':'Realizei este sonho'}</button><button class="lnk" data-a="edS1" data-i="${s.id}">Editar ou excluir</button>`)},
+sonho(d){const s=ach(E.sonhos,d.i);fl.scrollTop=0;abre(topoF(esc(s.t))+(s.foto?img(s.foto,s.t,'grande'):'')+`${s.ano||s.area?`<p class="m">${[s.ano,s.area&&esc(area(s.area).n)].filter(Boolean).join(' · ')}</p>`:''}${s.desc?`<p class="pre" style="margin-top:8px">${esc(s.desc)}</p>`:''}${s.ok?`<p class="m" style="margin-top:8px">Realizado em ${curta(s.ok)} de ${s.ok.slice(0,4)}</p>`:`<button class="bt cheio" data-a="sMeta" data-i="${s.id}">Transformar em meta</button>`}<button class="bt cl cheio" data-a="sOk" data-i="${s.id}">${s.ok?'Voltar para os sonhos':'Realizei este sonho'}</button><button class="lnk" data-a="edS1" data-i="${s.id}">Editar ou excluir</button>`)},
 edS1(d){const s=ach(E.sonhos,d.i);abreF(novoN('sonho',{id:s.id,t:s.t,fotos:s.foto?[{id:s.foto}]:[],ano:s.ano,area:s.area,desc:s.desc}))},
-async sOk(d){const s=ach(E.sonhos,d.i),k=!s.ok;if(await grava([{s:'sonhos',o:{...s,ok:k?hoje():''}}])){fl.close();E.sv=k?'1':'';pinta();if(k){festa(true);diz('Sonho realizado! Guarde bem essa sensação.')}}},
+async sOk(d){const s=ach(E.sonhos,d.i),k=!s.ok;if(await grava([{s:'sonhos',o:{...s,ok:k?hoje():''}}])){fl.close();E.sv=k?'1':'l';pinta();if(k){festa(true);diz('Sonho realizado! Guarde bem essa sensação.')}}},
 sMeta(d){const s=ach(E.sonhos,d.i);E.mp='';abreF(defM({tit:'Nova meta',t:s.t,area:s.area,...(s.ano?{pa:s.ano}:{})}))}});
 
 /* Datas importantes e feriados */
@@ -1401,6 +1404,117 @@ T.mes=()=>{const p=E.mm||=mesA(),h=hoje(),n=ultDia(dt(p+'-01')),ds=Array.from({l
 FORM.mes=()=>campo('ffo','foco','Meu foco do mês','text','maxlength="60" placeholder="Ex.: calma, movimento, família"')+[['bom','O que foi bom'],['dif','O que quero ajustar'],['grat','Gratidão']].map(([c,r])=>`<label for="f-${c}">${r}</label><textarea id="f-${c}" data-c="${c}" maxlength="2000" style="min-height:80px">${esc(N[c])}</textarea>`).join('');
 SALVA.mes=async()=>await grava([{s:'meses',o:{id:N.k,foco:N.foco.trim(),bom:N.bom.trim(),dif:N.dif.trim(),grat:N.grat.trim()}}])&&'Mês guardado';
 Object.assign(A,{mmA(d){E.mm=addMes(E.mm,+d.v);pinta()},edMes(){const r=ach(E.meses,E.mm);abreF(novoN('mes',{tit:nomeP(E.mm),k:E.mm,foco:r?.foco||'',bom:r?.bom||'',dif:r?.dif||'',grat:r?.grat||''}))}});
+/* ===== js/mural.js ===== */
+/* Quadro dos sonhos em colagem. Tudo é desenhado no aparelho, numa tela só: a mesma imagem serve para ver e para salvar. */
+const MUR={ /* fundo, papéis, papel pardo, tinta, traço dos enfeites, tom claro dos enfeites, enfeites da paleta */
+lavanda:{f:['#f1ebf9','#ddd0ee'],p:['#fffdfb','#f7f1fd','#efe4f6'],k:'#cdbbe4',t:'#463a5c',d:'#7d62ab',c:'#e3d6f3',e:['ramo','borboleta','brilho','lua']},
+rose:{f:['#fbeeea','#f0d3cf'],p:['#fffdfa','#fdf3ee','#f9e4e0'],k:'#e8bdb6',t:'#5e353c',d:'#b0606d',c:'#f8dcd8',e:['flor','coracao','brilho','borboleta']},
+salvia:{f:['#f0f3ea','#d5dfcc'],p:['#fffefa','#f6f8f0','#e8eedf'],k:'#bccbad',t:'#36452f',d:'#64805a',c:'#dce6d2',e:['folha','ramo','borboleta','brilho']},
+oceano:{f:['#eaf3f8','#c8deea'],p:['#fffefc','#f2f8fb','#deecf3'],k:'#a9c9dc',t:'#274457',d:'#467c9c',c:'#d2e5ef',e:['onda','concha','brilho','aviao']},
+cafe:{f:['#f4ebdf','#e3d0b8'],p:['#fffdf8','#fbf5ea','#f1e4d1'],k:'#d3b48d',t:'#4a3526',d:'#98693e',c:'#ecd9bd',e:['folha','xicara','brilho','aviao']}};
+const FRASES=['Um passo de cada vez também chega lá.','O que eu cuido, floresce.','Há tempo para tudo o que importa.','Coragem é começar pequeno.','Eu mereço a vida que imagino.','Que os meus dias se pareçam comigo.'];
+const limpaMu=m=>({s:Number.isInteger(m?.s)&&m.s>=0?m.s%1e6:0,tit:vT(m?.tit,24),fr:vT(m?.fr,90),ini:m?.ini=='fotos'?'fotos':'quadro'}),confM=()=>limpaMu(E.aj.mural),temaM=()=>MUR[E.aj.pal]||MUR.lavanda;
+const sonhando=()=>E.sonhos.filter(s=>!s.ok).sort((a,b)=>(a.cri||'').localeCompare(b.cri||'')||a.alt-b.alt);
+const noQuadro=ini=>{const l=sonhando(),m=ini?12:30;if(l.length<=m)return l;if(!ini)return l.slice(-m);const n=nDia()%l.length;return[...l.slice(n),...l.slice(0,n)].slice(0,m)};
+const sorteio=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}};
+const LET='"Dancing Script","Snell Roundhand","Segoe Script",cursive',NUM='"Roboto Condensed","Arial Narrow",sans-serif';
+/* Formas de papel */
+function rasgado(x,w,h,r,a=5,lados='tblr'){const p=[],n=v=>Math.max(4,Math.round(v/22));const l=(x1,y1,x2,y2,on)=>{const q=n(Math.hypot(x2-x1,y2-y1));for(let i=0;i<q;i++){const k=i/q,j=on?(r()-.5)*2*a:0;p.push([x1+(x2-x1)*k+(y1==y2?0:j),y1+(y2-y1)*k+(y1==y2?j:0)])}};
+ l(-w/2,-h/2,w/2,-h/2,lados.includes('t'));l(w/2,-h/2,w/2,h/2,lados.includes('r'));l(w/2,h/2,-w/2,h/2,lados.includes('b'));l(-w/2,h/2,-w/2,-h/2,lados.includes('l'));x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath()}
+function selado(x,w,h){const r=9,nx=Math.round(w/26),ny=Math.round(h/26),dx=w/nx,dy=h/ny;x.beginPath();x.moveTo(-w/2,-h/2);for(let i=0;i<nx;i++)x.arc(-w/2+dx*(i+.5),-h/2,r,Math.PI,0,true);x.lineTo(w/2,-h/2);for(let i=0;i<ny;i++)x.arc(w/2,-h/2+dy*(i+.5),r,-Math.PI/2,Math.PI/2,true);x.lineTo(w/2,h/2);for(let i=0;i<nx;i++)x.arc(w/2-dx*(i+.5),h/2,r,0,Math.PI,true);x.lineTo(-w/2,h/2);for(let i=0;i<ny;i++)x.arc(-w/2,h/2-dy*(i+.5),r,Math.PI/2,-Math.PI/2,true);x.closePath()}
+const sombra=(x,on,c='#2b203055')=>{x.shadowColor=on?c:'transparent';x.shadowBlur=on?14:0;x.shadowOffsetY=on?5:0};
+function papel(x,w,h,cor,tp,tm,r,a,lados){x.save();rasgado(x,w,h,r,a,lados);sombra(x,true);x.fillStyle=cor;x.fill();sombra(x,false);x.clip();x.strokeStyle=tm.d;x.globalAlpha=.16;x.lineWidth=1.5;x.beginPath();
+ if(tp!='liso')for(let y=-h/2+30;y<h/2;y+=30){x.moveTo(-w/2,y);x.lineTo(w/2,y)}if(tp=='quad')for(let q=-w/2+30;q<w/2;q+=30){x.moveTo(q,-h/2);x.lineTo(q,h/2)}x.stroke();x.restore()}
+function fita(x,cx,cy,w,g,tm,r){x.save();x.translate(cx,cy);x.rotate(g);x.globalAlpha=.78;rasgado(x,w,30,r,3,'lr');x.fillStyle=tm.c;x.fill();x.globalAlpha=.3;x.fillStyle=tm.d;for(let i=-w/2+10;i<w/2-6;i+=18)x.fillRect(i,-15,5,30);x.restore()}
+/* Enfeites em traço fino, num espaço de 100 x 100 */
+const ENF={
+ramo:[['M50 96C48 70 50 44 56 10'],['M50 72C36 70 28 62 26 50C40 50 48 58 50 72z','M51 58C64 56 72 48 74 36C60 36 52 44 51 58z','M52 42C40 40 34 32 33 21C45 22 52 30 52 42z','M54 28C64 26 69 20 70 11C60 12 54 18 54 28z']],
+folha:[['M50 96C50 70 50 50 50 14','M50 76C40 68 32 64 22 62M50 76C60 68 68 64 78 62M50 54C42 46 36 43 28 41M50 54C58 46 64 43 72 41'],['M50 84C34 86 18 76 12 58C32 54 46 64 50 84z','M50 84C66 86 82 76 88 58C68 54 54 64 50 84z','M50 60C38 60 26 52 22 36C38 34 48 44 50 60z','M50 60C62 60 74 52 78 36C62 34 52 44 50 60z','M50 40C42 32 42 18 50 6C58 18 58 32 50 40z']],
+flor:[['M50 56C50 72 48 84 44 97','M50 78C60 78 68 72 70 64'],['M50 38C38 34 34 18 44 10C52 8 56 20 50 38z','M50 38C54 24 68 18 76 27C77 36 66 42 50 38z','M50 38C64 40 72 52 65 61C57 64 50 54 50 38z','M50 38C48 52 36 62 28 55C24 47 34 38 50 38z','M50 38C38 42 25 34 26 24C32 16 44 24 50 38z','M50 43A5 5 0 1 0 50 33A5 5 0 1 0 50 43z']],
+borboleta:[['M50 34C48 24 44 18 38 15M50 34C52 24 56 18 62 15','M50 34V70'],['M49 44C38 20 12 18 10 34C9 48 30 54 49 52z','M51 44C62 20 88 18 90 34C91 48 70 54 51 52z','M49 54C32 54 20 64 24 76C32 84 46 72 49 58z','M51 54C68 54 80 64 76 76C68 84 54 72 51 58z']],
+coracao:[['M26 40C26 32 32 28 38 29'],['M50 84C18 62 10 46 14 32C19 17 40 16 50 33C60 16 81 17 86 32C90 46 82 62 50 84z']],
+brilho:[[],['M44 14C46 40 52 46 76 50C52 54 46 60 44 88C42 60 36 54 12 50C36 46 42 40 44 14z','M80 10C81 20 83 22 92 24C83 26 81 28 80 38C79 28 77 26 68 24C77 22 79 20 80 10z','M80 66C81 74 82 75 89 77C82 79 81 80 80 88C79 80 78 79 71 77C78 75 79 74 80 66z']],
+lua:[['M74 24v10M69 29h10M82 46v7M78.500 49.500h7'],['M62 80C40 90 16 74 16 50C16 28 36 12 56 18C42 26 36 38 38 52C40 66 50 76 62 80z']],
+onda:[['M6 40C18 26 30 26 38 40C46 54 58 54 66 40C74 26 84 28 94 38','M6 60C18 46 30 46 38 60C46 74 58 74 66 60C74 46 84 48 94 58','M24 78C32 70 40 70 46 78C52 86 62 86 70 76'],[]],
+concha:[['M50 82L30 30M50 82L42 22M50 82L58 22M50 82L70 30M50 82L17 46M50 82L83 46'],['M50 84C44 84 40 86 38 90H62C60 86 56 84 50 84zM50 82C34 78 14 62 12 46C14 40 20 38 24 40C22 30 30 24 36 28C38 18 46 16 50 22C54 16 62 18 64 28C70 24 78 30 76 40C80 38 86 40 88 46C86 62 66 78 50 82z']],
+aviao:[['M8 84C18 62 30 88 38 72C44 60 32 54 30 64C28 76 46 70 56 52'],['M56 46L90 12L74 56L66 44z','M56 46L90 12L66 44L64 58z','M90 12L40 32L56 46z']],
+xicara:[['M34 30C30 24 38 20 34 12M50 30C46 24 54 20 50 12M66 30C62 24 70 20 66 12','M14 88H80','M72 48C90 44 90 70 70 68'],['M20 40H72C73 62 66 80 46 80C26 80 19 62 20 40z']]};
+function enfeite(x,n,cx,cy,t,g,tm){const[a,b]=ENF[n];x.save();x.translate(cx,cy);x.rotate(g);x.scale(t/100,t/100);x.translate(-50,-50);x.lineJoin=x.lineCap='round';
+ /* borda branca, como adesivo recortado */
+ x.strokeStyle='#fffdfa';x.lineWidth=15;sombra(x,true,'#2b203033');[...a,...b].forEach(d=>x.stroke(new Path2D(d)));sombra(x,false);
+ b.forEach((d,i)=>{x.fillStyle=i%2?tm.c:tm.k;x.fill(new Path2D(d))});x.strokeStyle=tm.d;x.lineWidth=3.600;[...b,...a].forEach(d=>x.stroke(new Path2D(d)));x.restore()}
+function seloA(x,icone,cx,cy,r,g,tm){x.save();x.translate(cx,cy);x.rotate(g);x.beginPath();for(let i=0;i<16;i++){const a=i/16*2*Math.PI;x.arc(Math.cos(a)*r*.9,Math.sin(a)*r*.9,r*.2,0,7);x.closePath()}x.moveTo(r*.95,0);x.arc(0,0,r*.95,0,7);sombra(x,true,'#2b203033');x.fillStyle=tm.d;x.fill();sombra(x,false);x.beginPath();x.arc(0,0,r*.82,0,7);x.strokeStyle='#ffffff88';x.lineWidth=2;x.stroke();x.scale(r/17,r/17);x.translate(-12,-12);x.strokeStyle='#fff';x.lineWidth=1.700;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(P[icone]||P.sonho));x.restore()}
+/* Quebra o texto em linhas e diminui a letra só quando precisa */
+function linhas(x,t,w,fs,fam,peso,maxL=3,min=34){for(;;fs-=3){x.font=`${peso} ${fs}px ${fam}`;const l=[];let c='';for(const p of t.split(/\s+/)){const n=c?c+' '+p:p;if(c&&x.measureText(n).width>w){l.push(c);c=p}else c=n}l.push(c);
+ const lg=Math.max(...l.map(v=>x.measureText(v).width));if(l.length<=maxL&&lg<=w||fs<=min){if(lg>w){fs=Math.max(20,fs*w/lg);x.font=`${peso} ${fs}px ${fam}`}return{l,fs,h:l.length*fs*1.060}}}}
+const escreve=(x,o,cx,cy,cor,fam,peso)=>{x.font=`${peso} ${o.fs}px ${fam}`;x.fillStyle=cor;x.textAlign='center';x.textBaseline='middle';o.l.forEach((v,i)=>x.fillText(v,cx,cy+(i-(o.l.length-1)/2)*o.fs*1.060))};
+/* Miniatura: a foto inteira só fica na memória pelo tempo de reduzir */
+async function miniM(id){const d=await lerFoto(id);if(!d)return null;try{const i=new Image;i.src=d;await i.decode();const z=Math.min(1,680/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*z));c.height=Math.max(1,Math.round(i.naturalHeight*z));c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c}catch{return null}}
+const espera=(p,ms)=>Promise.race([p.catch(()=>{}),new Promise(k=>setTimeout(k,ms))]);
+async function montaMural(l){
+ const cf=confM(),tm=temaM(),W=1000,Z=1.200,cv=document.createElement('canvas');let x=cv.getContext('2d');
+ const txt=(cf.tit||'')+cf.fr+l.map(s=>s.t).join('');
+ if(document.fonts?.load)await espera(Promise.all([document.fonts.load(`600 50px "Dancing Script"`,txt+'ãç'),document.fonts.load(`700 50px "Roboto Condensed"`,'2027')]),2500);
+ const fts=[];for(const s of l)fts.push(s.foto?await miniM(s.foto):null);
+ const r0=sorteio('q'+cf.s),n=l.length,nc=n>6?3:2,M=34,G=20,lg=nc==2?(cf.s%2?[.46,.54]:[.54,.46]):[[.36,.31,.33],[.31,.36,.33],[.33,.31,.36]][cf.s%3],ut=W-2*M-G*(nc-1);
+ const col=lg.map((k,i)=>({w:ut*k,x:M+ut*lg.slice(0,i).reduce((a,b)=>a+b,0)+G*i,h:0,p:[]})),poe=(c,o)=>{c.p.push(o);c.h+=o.h+G};
+ const menor=()=>col.reduce((a,b)=>b.h<a.h-1?b:a);
+ /* título */
+ {const c=col[cf.s%nc],ano=String(hoje()).slice(0,4),t=linhas(x,cf.tit||'meus sonhos',c.w*.92,nc==2?84:66,LET,600,2,38),fa=c.w*.5;poe(c,{k:'tit',ano,fa,t,h:fa*.86+t.h*.62+26})}
+ const sonho=(s,i)=>{const c=menor(),r=sorteio(s.id+cf.s),fs=nc==2?58:46,f=fts[i];
+  if(f){const asp=Math.max(.74,Math.min(1.450,f.width/f.height)),tp=['polaroide','fita','selo','papel'][Math.floor(r()*4)],iw=c.w-(tp=='polaroide'?36:tp=='selo'?44:tp=='papel'?46:8),ph=iw/asp,t=linhas(x,s.t,c.w*(tp=='polaroide'?.86:.78),fs,LET,600,3),lh=t.h+(s.ano?40:0)+30;
+   poe(c,{k:'foto',s,f,r,tp,iw,ph,t,lh,h:tp=='polaroide'?ph+22+lh:ph+lh*.84+(tp=='fita'?4:20)})}
+  else{const t=linhas(x,s.t,c.w*.78,fs+12,LET,600,5);poe(c,{k:'nota',s,r,t,h:Math.max(c.w*.62,t.h+(s.ano?44:0)+150)})}};
+ l.forEach((s,i)=>{sonho(s,i);if(i==Math.min(2,n-1)){const c=menor(),fr=cf.fr||FRASES[cf.s%FRASES.length],t=linhas(x,fr,c.w*.76,nc==2?44:38,LET,600,6,30);poe(c,{k:'frase',t,r:sorteio(fr+cf.s),h:t.h+96})}});
+ /* Acerta o pé das colunas: as fotos crescem um pouco e o que sobra vira enfeite */
+ const H0=Math.max(...col.map(c=>c.h));
+ for(const c of col){let falta=H0-c.h;const fs=c.p.filter(p=>p.k=='foto'),tot=fs.reduce((a,p)=>a+p.ph,0);if(tot&&falta>0){const k=Math.min(falta,tot*.3);for(const p of fs){const a=k*p.ph/tot;p.ph+=a;p.h+=a}falta-=k}
+  if(falta>130)c.p.splice(Math.floor(r0()*c.p.length)+1,0,{k:'enf',h:falta-G});else if(falta>1)c.p.forEach(p=>p.pad=falta/c.p.length)}
+ const H=Math.round(H0+2*M+6);cv.width=W*Z;cv.height=Math.round(H*Z);x=cv.getContext('2d');x.scale(Z,Z);x.imageSmoothingQuality='high';
+ const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,tm.f[0]);g.addColorStop(1,tm.f[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ /* papéis soltos ao fundo */
+ const np=Math.max(4,Math.round(H/330));for(let i=0;i<np;i++){x.save();x.translate(i%2?W*(.72+r0()*.25):W*(.05+r0()*.25),H*(i+.4)/np);x.rotate((r0()-.5)*.35);papel(x,330+r0()*190,270+r0()*170,i%3==2?tm.k:tm.p[i%3],['pauta','quad','liso'][Math.floor(r0()*3)],tm,r0,7);x.restore()}
+ const bts=[],depois=[],ocup=[];let ne=cf.s;const pe=()=>tm.e[ne++%tm.e.length];
+ for(const c of col){let y=M;for(const p of c.p){const cx=c.x+c.w/2,h=p.h,cy=y+h/2+(p.pad||0)/2,r=p.r||r0;
+  if(p.s)bts.push({i:p.s.id,t:p.s.t,x:c.x/W,y:y/H,w:c.w/W,h:h/H});
+  if(p.k=='foto')ocup.push([c.x,cy+h/2-p.lh,c.w,p.lh]);else if(p.k!='enf')ocup.push([c.x,cy-h/2+(p.k=='nota'?100:20),c.w,h-(p.k=='nota'?130:40)]);
+  x.save();x.translate(cx,cy);
+  if(p.k=='tit'){x.textAlign='center';x.textBaseline='alphabetic';x.font=`700 ${p.fa}px ${NUM}`;const z=Math.min(1,c.w*.94/x.measureText(p.ano).width);x.fillStyle=tm.d;x.globalAlpha=.9;x.save();x.scale(z,1);x.fillText(p.ano,0,-h/2+p.fa*.84);x.restore();x.globalAlpha=1;x.rotate(-.05);const ty=-h/2+p.fa*.84+p.t.h*.34;x.lineJoin='round';x.lineWidth=13;x.strokeStyle=tm.f[0];x.font=`600 ${p.t.fs}px ${LET}`;x.textBaseline='middle';p.t.l.forEach((v,i)=>x.strokeText(v,0,ty+(i-(p.t.l.length-1)/2)*p.t.fs*1.060));escreve(x,p.t,0,ty,tm.t,LET,600)}
+  else if(p.k=='foto'){const gr=(r()-.5)*.085;x.rotate(gr);const topo=-h/2,desenha=(fx,fy,w,hh)=>{const a=w/hh,b=p.f.width/p.f.height,sw=b>a?p.f.height*a:p.f.width,sh=b>a?p.f.height:p.f.width/a;x.drawImage(p.f,(p.f.width-sw)/2,(p.f.height-sh)*.4,sw,sh,fx,fy,w,hh)};
+   let py=topo;if(p.tp=='polaroide'){sombra(x,true);x.fillStyle='#fffefc';x.fillRect(-c.w/2,topo,c.w,h);sombra(x,false);py=topo+18;desenha(-p.iw/2,py,p.iw,p.ph);escreve(x,p.t,0,py+p.ph+(h-18-p.ph)/2-(p.s.ano?18:0)-2,tm.t,LET,600);if(p.s.ano){x.font=`400 30px ${NUM}`;x.fillStyle=tm.d;x.fillText(p.s.ano,0,h/2-28)}}
+   else{const fh=p.ph;if(p.tp=='papel'){py=topo+20;x.save();x.translate(0,py+fh/2);papel(x,c.w,fh+40,tm.k,'liso',tm,r,6);x.restore()}else if(p.tp=='selo'){py=topo+20;x.save();x.translate(0,py+fh/2);selado(x,c.w-6,fh+38);sombra(x,true);x.fillStyle='#fffefc';x.fill();x.restore()}
+    sombra(x,p.tp=='fita');x.fillStyle='#fff';x.fillRect(-p.iw/2,py,p.iw,fh);sombra(x,false);desenha(-p.iw/2,py,p.iw,fh);
+    x.save();const ld=r()<.5?-1:1;x.translate(ld*c.w*.06,h/2-p.lh/2);x.rotate(-gr+(r()-.5)*.05);x.font=`600 ${p.t.fs}px ${LET}`;const lw=Math.min(c.w*.92,Math.max(c.w*.46,Math.max(...p.t.l.map(v=>x.measureText(v).width))+54));papel(x,lw,p.lh,p.tp=='papel'?tm.p[0]:tm.p[2],r()<.5?'pauta':'liso',tm,r,4,'lr');escreve(x,p.t,0,p.s.ano?-17:0,tm.t,LET,600);if(p.s.ano){x.font=`400 30px ${NUM}`;x.fillStyle=tm.d;x.fillText(p.s.ano,0,p.lh/2-27)}x.restore()}
+   if(p.tp!='selo')depois.push(()=>fita(x,cx+(r()-.5)*c.w*.3,cy-h/2+4,110,(r()-.5)*.5,tm,r));
+   if(p.s.area&&r()<.62){const a=area(p.s.area),q=r()<.5?-1:1;ocup.push([cx+q*(c.w/2-30)-55,cy-h/2-10,110,108]);depois.push(()=>seloA(x,a.ic,cx+q*(c.w/2-30),cy-h/2+44,36,q*.15,tm))}}
+  else if(p.k=='nota'){x.rotate((r()-.5)*.07);const q=Math.floor(r()*3);papel(x,c.w,h-6,[tm.p[0],tm.p[2],tm.k][q],['pauta','quad','liso'][q],tm,r,6);escreve(x,p.t,0,34-(p.s.ano?20:0),tm.t,LET,600);if(p.s.ano){x.font=`400 32px ${NUM}`;x.fillStyle=tm.t;x.fillText(p.s.ano,0,34+p.t.h/2+8)}const a=p.s.area&&area(p.s.area);if(a)seloA(x,a.ic,0,-h/2+66,38,0,tm);else enfeite(x,pe(),0,-h/2+66,92,0,tm);depois.push(()=>fita(x,cx,cy-h/2+2,110,(r()-.5)*.3,tm,r))}
+  else if(p.k=='frase'){x.rotate((r()-.5)*.08);papel(x,c.w*.95,h-10,tm.p[1],'pauta',tm,r,5,'tb');escreve(x,p.t,0,4,tm.t,LET,600);const q=r()<.5?-1:1,e=pe();ocup.push([cx+q*c.w*.4-60,cy+h/2-70,120,110]);depois.push(()=>enfeite(x,e,cx+q*c.w*.4,cy+h/2-16,96,q*.2,tm))}
+  else{const t=Math.min(c.w*.72,h*.9,230);enfeite(x,pe(),0,0,t,(r0()-.5)*.3,tm)}
+  x.restore();y+=h+G+(p.pad||0)}}
+ depois.forEach(f=>{x.save();f();x.restore()});
+ /* alguns enfeites nos encontros das peças, longe do centro das fotos */
+ for(const c of col.slice(1)){let y=M;c.p.forEach((p,i)=>{y+=p.h+G+(p.pad||0);if(i<c.p.length-1){const ex=c.x-G/2,ey=y+26;if(!ocup.some(([a,b,w,k])=>ex+40>a+14&&ex-40<a+w-14&&ey+40>b&&ey-40<b+k)){ocup.push([ex-60,ey-50,120,100]);enfeite(x,pe(),ex,ey,98,(r0()-.5)*.7,tm)}}})}
+ return{cv,H,bts}}
+/* Na tela: guarda o último quadro pronto de cada lugar, para não piscar a cada toque */
+const MUP={},chaveM=l=>JSON.stringify([confM(),E.aj.pal||'',hoje().slice(0,4),l.map(s=>[s.id,s.t,s.foto,s.ano,s.area&&area(s.area).ic])]);
+const murH=(ini,l)=>{const m=MUP[ini?'i':'q'];return m&&m.k==chaveM(l)?m.q.H:Math.round(620*Math.max(1.200,Math.ceil(l.length/ (l.length>6?3:2))*.75+.5))};
+const botM=b=>`<button data-a="sonho" data-i="${b.i}" aria-label="${esc(b.t)}" style="left:${(b.x*100).toFixed(2)}%;top:${(b.y*100).toFixed(2)}%;width:${(b.w*100).toFixed(2)}%;height:${(b.h*100).toFixed(2)}%"></button>`;
+const htmlMural=ini=>{const l=noQuadro(ini);return`<div class="mural" data-m="${ini?'i':'q'}" style="aspect-ratio:1000/${murH(ini,l)}"><p>Montando o quadro...</p></div>`};
+const poeM=(d,m)=>{d.style.aspectRatio=`1000/${m.q.H}`;const c=document.createElement('canvas');c.width=m.q.cv.width;c.height=m.q.cv.height;c.getContext('2d').drawImage(m.q.cv,0,0);c.setAttribute('aria-hidden','true');d.innerHTML=m.q.bts.map(botM).join('');d.prepend(c);d.dataset.ok='1'};
+async function pintaMural(){const d=$('.mural:not([data-ok])');if(!d)return;const w=d.dataset.m,l=noQuadro(w=='i'),k=chaveM(l);
+ if(MUP[w]?.k==k)return poeM(d,MUP[w]);
+ const irmao=MUP[w=='i'?'q':'i'];if(irmao?.k==k){MUP[w]=irmao;return poeM(d,irmao)}
+ if(MUP.fila==w+k)return;MUP.fila=w+k;
+ try{const q=await montaMural(l);MUP[w]={k,q}}catch(e){console.error(e);const a=$('.mural p');if(a)a.textContent='Não consegui montar o quadro. Veja seus sonhos em Lista.';MUP.fila='';return}
+ MUP.fila='';pintaMural()}
+async function salvaMural(){const m=MUP.q;if(!m||$('.mural[data-m=q]')?.dataset.ok!='1')return diz('Espere o quadro terminar de montar.');
+ const b=await new Promise(k=>m.q.cv.toBlob(k,'image/jpeg',.92));if(!b)return diz('Não consegui criar a imagem.');const nome=`quadro-dos-sonhos-${hoje()}.jpg`;
+ try{if(NO_CLAUDE&&window.claude?.use){const d=await claude.use('downloads');if(!d)return diz('Este lugar não permite salvar arquivos. Abra no navegador.');await d.save({filename:nome,data:b})}
+  else{const f=new File([b],nome,{type:'image/jpeg'});if(APPLE&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}}}
+ catch(e){if(e?.name!='AbortError')diz('A imagem não foi salva. Tente de novo.')}}
+FORM.mural=()=>campo('ft','t','Título do quadro','text','maxlength="24" placeholder="meus sonhos"')+campo('fmf','fr','Uma frase sua (opcional)','text','maxlength="90" placeholder="Em branco, o app escolhe uma"')+`<p class="rot">Na tela inicial, mostrar</p><div class="op">${op('ini','quadro','Quadro montado')}${op('ini','fotos','Fotos deslizando')}</div><p class="m" style="margin-top:12px">As cores e os enfeites seguem a paleta escolhida em Aparência.</p>`;
+SALVA.mural=async()=>await ajusta('mural',limpaMu({...confM(),tit:N.t.trim(),fr:N.fr.trim(),ini:N.ini}))&&'Quadro atualizado';
+Object.assign(A,{async muda1M(){if(await ajusta('mural',{...confM(),s:(confM().s+1)%1e6}))pinta()},salvaM:()=>salvaMural(),edM(){const c=confM();abreF(novoN('mural',{tit:'Personalizar quadro',bt:'Salvar',t:c.tit,fr:c.fr,ini:c.ini}))}});
 /* ===== js/memorias.js ===== */
 /* Memórias: livros, filmes e séries; viagens com fotos; projetos; busca */
 const MID={livro:['Livro','Livros','livro','Quem escreveu','Quero ler','Lendo','Lido'],filme:['Filme','Filmes','filme','Direção ou elenco','Quero ver','Vendo','Visto'],serie:['Série','Séries','tv','Onde assistir','Quero ver','Vendo','Vista']};
